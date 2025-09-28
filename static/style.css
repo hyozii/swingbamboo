@@ -1,0 +1,31 @@
+:root { --bg:#f7f7fb; --fg:#222; --muted:#6b7280; --card:#fff; --line:#e5e7eb; --blue:#2563eb; --red:#e11d48; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font-family:system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", sans-serif; }
+a { color:var(--blue); text-decoration:none; }
+.container { max-width:900px; margin:0 auto; padding:20px; }
+header { display:flex; align-items:center; justify-content:space-between; }
+.logo a { font-weight:800; font-size:22px; }
+.btn { display:inline-block; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.btn.danger { border-color:var(--red); color:var(--red); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin:12px 0; }
+.row { display:flex; gap:8px; }
+input, textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+button { padding:10px 14px; border:0; border-radius:10px; background:var(--blue); color:#fff; cursor:pointer; }
+button.danger { background:var(--red); }
+.flash { background:#fff7cc; border:1px solid #f1e08a; border-radius:10px; padding:10px 12px; margin:8px 0; }
+.muted { color:var(--muted); }
+.list { list-style:none; padding:0; margin:0; }
+.list .card { position:relative; }
+.list .title { font-weight:700; font-size:18px; }
+.meta { color:var(--muted); font-size:14px; display:flex; gap:8px; margin:6px 0 0; }
+.right { position:absolute; right:12px; top:12px; }
+.pill { display:inline-block; font-size:12px; background:#e0ecff; color:#1d4ed8; border-radius:999px; padding:2px 8px; margin-right:6px; }
+.empty { color:var(--muted); padding:20px 0; text-align:center; }
+.content { white-space:pre-wrap; line-height:1.6; }
+.search { display:flex; gap:8px; align-items:center; margin:8px 0; }
+.pagination { display:flex; gap:6px; margin:14px 0; }
+.pagination a, .pagination span { padding:6px 10px; border:1px solid var(--line); background:#fff; border-radius:8px; }
+.pagination .current { background:#e5efff; border-color:#c7ddff; }
+.comments { list-style:none; padding:0; }
+.comments li { padding:12px 0; border-bottom:1px dashed var(--line); }
+.actions { display:flex; gap:8px; margin-top:8px; }

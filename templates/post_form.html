@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ '새 글 쓰기' if mode == 'new' else '글 수정' }}{% endblock %}
+{% block content %}
+<form class="card" method="post">
+  <h2>{{ '새 글 쓰기' if mode == 'new' else '글 수정' }}</h2>
+  <div class="row">
+    <input name="nickname" placeholder="닉네임"
+           value="{{ (post.nickname if post else '') }}">
+  </div>
+  <input name="title" placeholder="제목" required
+         value="{{ (post.title if post else '') }}">
+  <textarea name="content" rows="10" placeholder="내용" required>{{ (post.content if post else '') }}</textarea>
+
+  {% if mode == 'new' %}
+  <input type="password" name="password" placeholder="비밀번호">
+  {% else %}
+  <input type="password" name="password" placeholder="수정 권한 확인용 비밀번호" required>
+  {% endif %}
+
+  <button type="submit">{{ '등록' if mode == 'new' else '수정' }}</button>
+</form>
+{% endblock %}

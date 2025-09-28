@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article class="card">
+  {% if post.is_pinned %}<span class="pill">공지</span>{% endif %}
+  <h2>{{ post.title }}</h2>
+  <div class="meta">
+    <span>{{ post.nickname }}</span>
+    <span>{{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+  </div>
+  <pre class="content">{{ post.content }}</pre>
+
+  <div class="actions">
+    <a class="btn" href="{{ url_for('post_edit', post_id=post.id) }}">수정</a>
+    <a class="btn danger" href="{{ url_for('post_delete', post_id=post.id) }}">삭제</a>
+  </div>
+</article>
+
+<section class="card">
+  <h3>댓글</h3>
+  <form method="post" action="{{ url_for('comment_add', post_id=post.id) }}">
+    <div class="row">
+      <input name="nickname" placeholder="닉네임">
+    </div>
+    <textarea name="content" rows="3" placeholder="댓글 내용을 입력하세요" required></textarea>
+    <button type="submit">등록</button>
+  </form>
+
+  <ul class="comments">
+    {% for c in comments %}
+    <li>
+      <div class="meta"><b>{{ c.nickname }}</b> · {{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+      <pre>{{ c.content }}</pre>
+    </li>
+    {% else %}
+      <li class="empty">첫 댓글을 남겨보세요</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

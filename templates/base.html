@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}SWING 대나무숲{% endblock %}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="container">
+  <h1 class="logo"><a href="{{ url_for('post_list') }}">SWING 대나무숲</a></h1>
+  <nav>
+    <a class="btn" href="{{ url_for('post_new') }}">글쓰기</a>
+  </nav>
+</header>
+
+<main class="container">
+  {% with msgs = get_flashed_messages() %}
+    {% if msgs %}
+      <div class="flash">
+        {% for m in msgs %}<p>{{ m }}</p>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="container muted">
+  <small>© SWING Bamboo Forest • Flask + SQLite</small>
+</footer>
+</body>
+</html>
