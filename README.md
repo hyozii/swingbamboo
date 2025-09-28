@@ -1,4 +1,4 @@
-# SWING Bamboo (Flask + SQLite)
+# CRUD Project: SWING Bamboo
 
 간단한 Flask 웹 애플리케이션으로, SQLite 데이터베이스를 활용해 게시글을 작성/조회/수정/삭제할 수 있음 
 swing 대나무숲 페이지입니다...
@@ -17,9 +17,16 @@ swing 대나무숲 페이지입니다...
 
 
 ## 설치 및 실행 방법
-
 1. 저장소 클론
 ```bash
 git clone https://github.com/hyozii/swingbamboo.git
 cd swingbamboo
 
+2. 필요한 패키지 설치
+pip install Flask SQLAlchemy Werkzeug
+
+3. 실행
+python app.py
+
+4. 브라우저에서 접속
+http://127.0.0.1:5000
